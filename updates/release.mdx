@@ -43,6 +43,8 @@ description: "Everything Elbify launches with: the dashboard, the Admin Panel, d
 
   **Audit Logs** <br />A categorised history of activity in your server, covering the dashboard, commands, moderations, reports, appeals and the Admin Panel. Dangerous dashboard actions are flagged. See the [Audit Logs](/pages/dashboard/audit-logs) page.
 
+  **Private servers** <br />Link your Emergency Hamburg private servers by their ID on the **Overview** page, with a label and join code for each. Elbify reads their live player counts from Emergency Hamburg and uses them across the dashboard and the bot. See the [Private Servers](/pages/dashboard/private-servers) page.
+
   **Unsaved changes** <br />Settings pages show a save bar while you have changes, and warn you before you leave a page without saving.
 
   **Discord audit log reasons** <br />Every change Elbify makes in your Discord server, from the website or the bot, includes a reason in your server's Discord audit log.
@@ -64,6 +66,8 @@ description: "Everything Elbify launches with: the dashboard, the Admin Panel, d
   **Callouts** <br />Resolve or dismiss admin callouts, with a message to the caller and a staff-only note.
 
   **Moderation log** <br />Log moderations with a Roblox player search, then browse, filter, edit and delete them. Staff can edit and delete their own moderations; staff with **Manage Moderations** can edit and delete any. Edits and deletions are posted to your moderation log channel.
+
+  **Private servers** <br />Each linked Emergency Hamburg private server with its live player count, and who is hosting the current session.
 
   **Tracking** <br />The 50 most recent actions taken on the panel.
 
@@ -117,7 +121,13 @@ description: "Everything Elbify launches with: the dashboard, the Admin Panel, d
 
   **Session announcements** <br />Announce a session start, low player count and shutdown with `/session ssu`, `/session lpc` and `/session ssd`. Design each announcement on the dashboard with a live preview of how it looks in Discord. See the [Session Management](/pages/plugins/session-management) page.
 
-  **Join details** <br />Add your server's join code (up to 8 characters) and join link once, and they are used in all three announcements, with a **Join Session** button.
+  **Join details** <br />Add your server's join code (up to 8 letters and numbers) once, and it is used in all three announcements. The join link is made from the code automatically and opens Emergency Hamburg from the **Join Session** button. Each private server can have its own join code.
+
+  **Live player counts** <br />Session announcements show the server's **Current Players**, kept up to date while the session runs, and a **Server Details** button with the server's description, owner and tags. Pick which private server a session is for with the `server:` option, or set a default server on the dashboard.
+
+  **Server status** <br />See the live player count of every linked server and the active session with `/session status`. Choose whether everyone or only session managers can use it.
+
+  **Automatic low player count** <br />Have Elbify post the low player count announcement when the player count drops below a threshold you set, with a cooldown between posts.
 
   **Pings** <br />Choose a role to ping for each announcement, and optionally mention the mod role too.
 
@@ -125,7 +135,7 @@ description: "Everything Elbify launches with: the dashboard, the Admin Panel, d
 
   **Session polls** <br />Ask members whether they would join a session with `/session poll`, open for 1 minute to 24 hours. Members press **Vote**, staff can press **Voters**, and the **Session Poll Votes** card on the dashboard shows the votes live.
 
-  **Session logs** <br />Log every session start, low player count, transfer and shutdown, and every session poll with its final vote count, to the channels you choose. The member who posted a poll can get a DM with the final count.
+  **Session logs** <br />Log every session start, low player count, transfer and shutdown, and every session poll with its final vote count, to the channels you choose. Shutdown logs include the session's peak and average player count. The member who posted a poll can get a DM with the final count.
 
   ---
 
@@ -174,6 +184,7 @@ description: "Everything Elbify launches with: the dashboard, the Admin Panel, d
   | Custom forms | 1 |
   | Roles per form decision | 1 |
   | Data imports | 3 |
+  | Private servers | 3 |
 
   <Note>
     Need a limit raised? Ask in our [Discord community](https://discord.gg/tTyTTW3Dta). The team can raise a limit for a server when it makes sense.

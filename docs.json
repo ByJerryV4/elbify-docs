@@ -51,7 +51,8 @@
           "pages/dashboard/audit-logs",
           "pages/dashboard/forms",
           "pages/dashboard/import-data",
-          "pages/dashboard/departments"
+          "pages/dashboard/departments",
+          "pages/dashboard/private-servers"
         ]
       }
     ]

@@ -23,9 +23,11 @@ Staff with the **Session Management** permission can announce a session with the
 
 **poll** <br />Posts a poll asking members whether they would join a session.
 
+**status** <br />Shows the live player count of every linked private server and the active session.
+
 ---
 
-The announcement is sent to the channel set for that type on the dashboard, showing who the host is, the time, and the join code if one is set. If a join link is set, a **Join Session** button is added.
+The announcement is sent to the channel set for that type on the dashboard, showing who the host is, the time, and the join code if one is set. When a join code is set, a **Join Session** button is added that opens Emergency Hamburg and joins the server.
 
 {/* IMAGE: /images/sessionannouncementexample.png - screenshot of a session start announcement in the announcements channel */}
 
@@ -34,6 +36,38 @@ The announcement is sent to the channel set for that type on the dashboard, show
 </Info>
 
 `/session ssu` starts a new session and ends any earlier one that is still running. `/session ssd` ends it.
+
+## Live Player Counts
+
+When you link your Emergency Hamburg private servers on the dashboard, session announcements show live information from the game. See the [Private Servers](/pages/dashboard/private-servers) page to link a server.
+
+**Current Players** <br />Session start and low player count announcements show how many players are in the server, such as **34/50**. On the session start announcement, the count updates every 5 minutes while the session is running.
+
+**Server Details** <br />A grey button on the announcement. Anyone can press it to see the server's name, description, owner, player count, creation date and tags. Only the person who pressed it sees the reply.
+
+**server** <br />Optional on `/session ssu` and `/session lpc`. Picks which linked server the announcement is for, with each server's live player count shown as you type. If you leave it out, the **Default server** from the dashboard is used. When more than one server is linked, announcements also show a **Server** line.
+
+If no server is chosen and the **Default server** is **None**, announcements are sent without a player count.
+
+<Info>
+  **When live information is unavailable**
+
+  If Elbify can't reach Emergency Hamburg, announcements show **Not available** instead of an old player count, and **Server Details** says when the information was last updated.
+</Info>
+
+## Server Status
+
+Use `/session status` to see every linked private server with its live player count, and the active session with its host, start time, server and peak player count so far. Only you see the reply.
+
+You choose who can use it on the dashboard: everyone, or only members with the **Session Management** permission.
+
+## Automatic Low Player Count
+
+Elbify can post the low player count announcement for you during a session. It uses the same message, channel and role pings as `/session lpc`, with the session host shown as the host.
+
+It is posted when the player count on the session's server **drops below** the threshold you set, not when a session starts with only a few players. After it is posted, it waits for the cooldown before it can be posted again in the same session.
+
+Automatic posts need a linked private server, a session started on that server, and a channel set for the **Low Player Count** announcement. They are marked as posted automatically in your session logs.
 
 ## Transferring a Session
 
@@ -63,9 +97,11 @@ When a poll ends, the member who posted it gets a direct message with the final 
 
 The session settings are found on the **Session Management** page of the dashboard.
 
-**Join Code** <br />Up to 8 characters. You can get this from your ingame server's Access Settings.
+**Join Code** <br />Up to 8 letters and numbers. You can get this from your ingame server's Access Settings. When you link private servers, this is used for any server without its own join code; set a join code for each server on the [Private Servers](/pages/dashboard/private-servers) card.
 
-**Join Link** <br />The link used to join the server directly. You can also get this from your ingame server's Access Settings.
+**Join Link** <br />Made from the join code automatically, so you don't need to paste a link. It is used for the **Join Session** button.
+
+**Default server** <br />The linked private server used when `/session ssu` or `/session lpc` is run without `server:`. Choose **None** to send announcements without a player count unless a server is picked in the command.
 
 ![The Session Management page with the join code, join link and announcement tabs](/images/sessionsettings.png)
 
@@ -95,11 +131,23 @@ The **Session Poll** section sets how `/session poll` looks. It has the same tit
 
 **Default Poll Length** <br />How long a poll stays open when `/session poll` is run without `duration:`. Enter hours and minutes, from 1 minute to 24 hours. The default is 30 minutes.
 
+### Automatic Low Player Count
+
+**Post automatically** <br />Turns automatic low player count announcements on or off. Off by default.
+
+**Player threshold** <br />From 1 to 100. The announcement is posted when the player count falls below this number. The default is 10.
+
+**Cooldown** <br />From 5 to 240 minutes. The shortest time between automatic posts in the same session. The default is 30 minutes.
+
+### /session status
+
+**Who can use it** <br />**Everyone**, or **Session managers only** for members with the **Session Management** permission. The default is **Everyone**.
+
 ### Logs
 
 Keep a record of every session and session poll in a staff channel.
 
-**Session Logs** <br />The channel to log to when a session starts up, hits low player count, is transferred or shuts down. Transfers show who ran the command, the previous host and the new host or co-host.
+**Session Logs** <br />The channel to log to when a session starts up, hits low player count, is transferred or shuts down. Transfers show who ran the command, the previous host and the new host or co-host. Shutdown logs show the session's length and, when a private server was used, its peak and average player count.
 
 **Session Poll Logs** <br />The channel to log to when a session poll is posted and when it ends, with the final vote count.
 

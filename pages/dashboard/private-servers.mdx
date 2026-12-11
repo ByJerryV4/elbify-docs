@@ -1,0 +1,74 @@
+---
+title: "Private Servers"
+description: "This page covers the Private Servers card on the Overview page of the dashboard - link your Emergency Hamburg private servers to show live player counts."
+---
+
+<Info>
+  Managing private servers requires the **Server Management** permission.
+</Info>
+
+## What Private Servers Do
+
+Link your Emergency Hamburg private servers to Elbify by their ID, and Elbify reads their live information from Emergency Hamburg. Once a server is linked, it is used across the dashboard and the bot:
+
+- Session announcements show the server's **Current Players** and a **Server Details** button. See [Session Management](/pages/plugins/session-management).
+- `/session status` lists the live player count of every linked server.
+- The [Admin Panel](/pages/bulletin/admin-panel) shows a **Private Servers** card with each server's player count.
+- Low player count announcements can be posted automatically when the player count drops.
+
+---
+
+## Linking a Server
+
+The **Private Servers** card is on the **Overview** page of the dashboard.
+
+1. Paste the ID of your Emergency Hamburg private server into **Private server ID**. It looks like `597d9b7c-5ec1-4740-bd5c-7fccd7591d79`.
+2. Select **Add**.
+
+The server is saved straight away. The first server you link becomes the default server for sessions.
+
+Each linked server shows its name, the owner's picture and its player count, such as **34/50 players**. Servers that have a join code show it next to the name.
+
+---
+
+## Managing a Server
+
+Use the menu next to a server to manage it.
+
+**Edit details** <br />Opens a window where you set the server's label and join code.
+
+**Copy server ID** <br />Copies the private server ID.
+
+**Remove** <br />Unlinks the server after you confirm. Session announcements stop showing its player count. If it was the default server for sessions, the default is set to **None**.
+
+### Server Details
+
+**Label** <br />Up to 50 characters. Shown instead of the in-game server name across the dashboard and the bot. Leave it empty to use the in-game name.
+
+**Join code** <br />Up to 8 letters and numbers. Used in this server's session announcements. Servers without a join code use the join code on the **Session Management** page.
+
+**Join link** <br />Made from the join code automatically, so players can open Emergency Hamburg and join the server in one click. It is used for the **Join Session** button on announcements.
+
+---
+
+## Live Information
+
+Elbify reads server information from Emergency Hamburg about once a minute, so player counts can be up to a minute behind the game.
+
+**34/50 players** <br />The server is running and this many players are in it.
+
+**Not listed** <br />Emergency Hamburg isn't listing the server right now. This usually means the server is offline or empty.
+
+**Unavailable** <br />Elbify can't reach Emergency Hamburg right now. The card says when the information was last updated, and player counts come back on their own once Emergency Hamburg is reachable again.
+
+<Note>
+  **Player counts are never guessed**
+
+  While live information is unavailable, announcements show **Not available** instead of an old player count, and automatic low player count announcements are not posted.
+</Note>
+
+---
+
+## Limits
+
+A server can link **3** private servers. Need more? Ask in our [Discord community](https://discord.gg/tTyTTW3Dta).
