@@ -107,7 +107,9 @@ Shortcuts to the other tabs: **Log a Moderation**, **Review Callouts**, **View T
 
 ## Callouts
 
-The **Callouts** tab lists open admin callouts from players in your server, with who made the call, their location and their reason. See the [Admin Callouts](/pages/plugins/admin-callouts) page for how players make a callout.
+The **Callouts** tab lists open admin callouts from players in your server, with who made the call, their location and their reason. If a session was running when the call was made, the callout also shows its private server and player count. See the [Admin Callouts](/pages/plugins/admin-callouts) page for how players make a callout.
+
+**Claim** <br />Tells the rest of your team you're responding. The callout then shows **is responding** with your name, and the **Claim** button is removed for everyone else.
 
 **Resolve** <br />Closes the callout. You can add an optional **message to the caller**, up to 200 characters.
 
@@ -115,7 +117,21 @@ The **Callouts** tab lists open admin callouts from players in your server, with
 
 The caller receives your message or reason in a direct message if their DMs are open. Both actions also have an optional **Staff note**, up to 500 characters, which is only visible to staff.
 
-Use **Refresh** to load new callouts.
+Callouts that were waiting long enough to ping the escalation role are tagged **Escalated**. Use **Refresh** to load new callouts.
+
+### Callout Stats
+
+Below the list, a **Last 30 days** card summarises your server's callouts. It updates every minute.
+
+**Callouts** <br />How many callouts were made.
+
+**Average response** <br />How long staff took to respond, on average. A response is counted when a callout is claimed, or when it is resolved or dismissed if nobody claimed it first.
+
+**Resolved** <br />How many callouts staff resolved.
+
+**Expired** <br />How many callouts closed automatically because nobody handled them in time.
+
+**Most callouts handled** <br />The five staff members who resolved or dismissed the most callouts, with their average response time.
 
 ---
 
@@ -189,6 +205,6 @@ Tracked actions are:
 - Starting a shift, starting and ending a break, and ending a shift (with its length)
 - Resolving a task
 - Logging a moderation
-- Resolving or dismissing an admin callout
+- Claiming, resolving or dismissing an admin callout
 
 These actions also appear under the **Admin Panel** category on the [Audit Logs](/pages/dashboard/audit-logs) page of the dashboard.

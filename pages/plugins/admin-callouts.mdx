@@ -11,32 +11,110 @@ description: "An overview of the Admin Callouts plugin - a quick way for your co
 
 ## Calling an Admin
 
-Anyone in the server can call for staff assistance with the `/call-admin` command.
+Anyone in the server can call for staff assistance with the `/call-admin` command, unless your server limits who can call (see [Who Can Call](#who-can-call)).
 
 {/* IMAGE: /images/calladmincmdexample.png - screenshot of the /call-admin command with the reason and location options visible */}
 
-**reason** <br />Why you need an admin. This is optional.
+**reason** <br />Why you need an admin, up to 200 characters. If your server has set reason presets, they are suggested while you type.
 
-**location** <br />Where you need help. This is optional, but heavily encouraged.
+**location** <br />Where you need help, up to 200 characters. Heavily encouraged.
+
+Both options are optional unless your server requires them. If a required option is missing, Elbify tells you which one to fill in and nothing is sent.
 
 ---
 
-Once the command is sent, the callout is posted in the callout channel and the callout ping role is pinged. You can only call for an admin once every **2 minutes**.
+Once the command is sent, the callout is posted in the callout channel and the callout ping role is pinged. Only that role is pinged, even if the reason or location mentions other roles or `@everyone`.
 
-{/* IMAGE: /images/admincalloutexample.png - screenshot of a callout posted in the callout channel, with the Resolve and Dismiss buttons */}
+If a session is running, the callout also shows the session's private server and its player count, so staff know where to go.
+
+By default, you can only call for an admin once every **2 minutes**. Your server can change this, and can limit how many open callouts one person can have at once.
+
+{/* IMAGE: /images/admincalloutexample.png - screenshot of a callout posted in the callout channel, with the Claim, Resolve and Dismiss buttons */}
 
 ## Handling Callouts
 
-Staff with the **Moderation Usage** permission can resolve or dismiss a callout with the buttons on the callout message. Dismissing a callout asks for a reason. Callouts can also be handled from the **Callouts** tab on the admin panel.
+Staff with the **Moderation Usage** permission handle callouts with the buttons on the callout message, or from the **Callouts** tab on the [Admin Panel](/pages/bulletin/admin-panel).
 
-To see every open callout at once, staff with the mod role can use `/admincall list`.
+**Claim** <br />Tells the rest of your team you're responding. The callout turns amber and shows **Responding** with your name. Only one staff member can claim a callout.
+
+**Resolve** <br />Closes the callout. You can add an optional message to the caller and a staff-only note.
+
+**Dismiss** <br />Closes the callout without acting on it. A reason shown to the caller is required, and you can add a staff-only note.
+
+You don't have to claim a callout before resolving or dismissing it. When a callout is resolved, dismissed or closes automatically, the caller is sent a direct message if their DMs are open. The message includes a **Sent from** button that links back to your server.
+
+To see every open callout at once, staff with the mod role can use `/admincall list`. It also shows who is responding to each callout.
+
+### Callout Status
+
+| Status | Colour | Meaning |
+| --- | --- | --- |
+| **Open** | Red | Waiting for a staff member. |
+| **Responding** | Amber | A staff member has claimed it. |
+| **Resolved** | Green | Closed by staff after helping. |
+| **Dismissed** | Grey | Closed by staff without acting on it. |
+| **Expired** | Grey | Closed automatically because nobody handled it in time. |
+
+---
 
 ## Configuring the Plugin
 
 The callout settings are found on the **Admin Callouts** page of the dashboard, which requires the **Server Management** permission.
 
+{/* IMAGE: /images/admincalloutsettings.png - screenshot of the Admin Callouts settings page, showing the Callout Channel, What Callers Include and Who Can Call cards */}
+
+### Callout Channel
+
 **Callout Channel** <br />The channel callouts are posted to.
 
 **Callout Ping Role** <br />The role pinged when a new callout is created.
 
-![The Admin Callouts settings page with the callout channel and ping role set](/images/admincalloutsettings.png)
+**Open a thread for each callout** <br />Starts a thread on every callout so staff can talk about it. The thread is archived when the callout closes.
+
+**Include the current session** <br />Adds the active session's private server and player count to the callout. On by default.
+
+### What Callers Include
+
+**Require a location** <br />Callers must fill in the **location** option.
+
+**Require a reason** <br />Callers must fill in the **reason** option.
+
+**Reason presets** <br />Up to 10 reasons, such as "Rule breaker" or "Exploiter", suggested while someone types a reason.
+
+**Only allow these reasons** <br />Callers must pick one of your reason presets. Only available once at least one preset is added.
+
+### Who Can Call
+
+Leave a list empty to allow everyone, or every channel.
+
+**Allowed roles** <br />Only members with one of these roles can use `/call-admin`.
+
+**Blocked roles** <br />Members with any of these roles can't use `/call-admin`, even if they also have an allowed role.
+
+**Allowed channels** <br />`/call-admin` only works in these channels and the threads inside them.
+
+### Limits
+
+**Cooldown (seconds)** <br />How long someone waits between callouts, from 0 to 3600 seconds. The default is 120. Set it to 0 to turn the cooldown off.
+
+**Open callouts per person** <br />How many unhandled callouts one person can have at once, from 0 to 10. The default is 0, which means no limit.
+
+### When Nobody Responds
+
+**Escalate unclaimed callouts** <br />If nobody claims a callout within the time you set (1 to 120 minutes), Elbify replies to the callout once and pings the **Escalation role**. Leave the escalation role empty to ping the admin role from the **Permissions** page, or the callout ping role if there isn't one.
+
+**Close callouts automatically** <br />Callouts nobody has resolved or dismissed within the time you set (5 minutes to 24 hours) are marked **Expired**, and the caller is told to call again if they still need help.
+
+<Info>
+  **Timing**
+
+  Elbify checks for callouts to escalate or close once a minute, so these can happen up to a minute after the time you set. Claimed callouts are never escalated, but they still close automatically if they're left open.
+</Info>
+
+---
+
+## Callout Stats
+
+The **Callouts** tab on the [Admin Panel](/pages/bulletin/admin-panel) shows your server's callouts from the last 30 days: how many there were, the average response time, and how many were resolved or expired. It also lists the five staff members who handled the most callouts, with their average response time.
+
+A response is counted when a staff member claims the callout, or when they resolve or dismiss it if nobody claimed it first.

@@ -63,7 +63,9 @@ description: "Everything Elbify launches with: the dashboard, the Admin Panel, d
 
   **My task** <br />See the task you are assigned and resolve it from the panel.
 
-  **Callouts** <br />Resolve or dismiss admin callouts, with a message to the caller and a staff-only note.
+  **Callouts** <br />Claim, resolve or dismiss admin callouts, with a message to the caller and a staff-only note. Each callout shows the session's private server and player count, and callouts that were escalated are tagged.
+
+  **Callout stats** <br />See your callouts from the last 30 days: how many there were, the average response time, how many were resolved or expired, and the five staff members who handled the most.
 
   **Moderation log** <br />Log moderations with a Roblox player search, then browse, filter, edit and delete them. Staff can edit and delete their own moderations; staff with **Manage Moderations** can edit and delete any. Edits and deletions are posted to your moderation log channel.
 
@@ -145,7 +147,15 @@ description: "Everything Elbify launches with: the dashboard, the Admin Panel, d
 
   **Moderations in Discord** <br />List moderations with `/moderations`, view a case with `/moderation-info`, and edit or delete one with `/edit-moderation`.
 
-  **Admin callouts** <br />Players call for staff with `/call-admin`, giving a reason and location. Staff see open callouts with `/admincall list` and on the Admin Panel. See the [Admin Callouts](/pages/plugins/admin-callouts) page.
+  **Admin callouts** <br />Players call for staff with `/call-admin`, giving a reason and location, and only your callout role is pinged. Staff see open callouts with `/admincall list` and on the Admin Panel. See the [Admin Callouts](/pages/plugins/admin-callouts) page.
+
+  **Claiming callouts** <br />Staff press **Claim** to let the team know they're responding. The callout turns amber and shows who is on it.
+
+  **Callout rules** <br />Require a location or reason, suggest reason presets or only allow them, set the cooldown, limit how many callouts one person can have open, and choose which roles and channels can use `/call-admin`.
+
+  **Session and threads** <br />Callouts show the current session's private server and player count, and can open a thread for staff to talk in.
+
+  **Escalation and auto-close** <br />Ping an escalation role when nobody claims a callout in time, and close callouts nobody has handled. The caller is told when their callout closes.
 
   **Import Data** <br />Bring your moderation history over from Trident. Elbify reads the moderation logs Trident posted in a channel and adds them to your moderation history in the background. Map imported types to your own, and cancel or delete an import at any time. A server can run **3** imports. See the [Import Data](/pages/dashboard/import-data) page.
 
@@ -205,5 +215,6 @@ description: "Everything Elbify launches with: the dashboard, the Admin Panel, d
   ## Privacy and Security
 
   - Evidence you upload is stored on Elbify's own file storage.
+  - Every direct message Elbify sends on behalf of a server has a **Sent from** button that links to that server.
   - Elbify keeps server-side security logs, such as IP addresses, to protect the website from abuse. These are kept whatever cookie choice you make and are deleted after 90 days.
 </Update>
