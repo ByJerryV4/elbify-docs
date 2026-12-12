@@ -18,9 +18,11 @@ Tasks are assigned in two ways, both of which can be controlled in the settings:
 - Automatically when a staff member starts a shift.
 - On a repeating interval, for every staff member currently on shift.
 
-If an announcement channel is set, the task is posted there and the staff member is pinged.
+If an announcement channel is set, the task is posted there and the staff member is pinged. The announcement shows the task, its description and a **Resolve Task** button. It looks the same whether the task was given by the bot or after a task was resolved on the admin panel, and it is written in your server's language.
 
-{/* IMAGE: /images/taskannouncementexample.png - screenshot of a task announcement in the announcement channel */}
+{/* IMAGE: /images/taskannouncementexample.png - screenshot of a task announcement in the announcement channel, with the Resolve Task button */}
+
+**Duplicate tasks** <br />If a staff member is given a task someone else on shift already has, Elbify posts a second message in the announcement channel pinging everyone with that task, so they can split the work.
 
 Staff with the **Task Management** permission can see the active tasks of your staff team in the **Tasks** tab on the admin panel.
 
@@ -31,6 +33,8 @@ Once you have completed your task, resolve it in one of three ways:
 - Press **Resolve Task** on the task announcement.
 - Use `/task resolve`.
 - Select **Resolve Task** on the **Overview** tab of the admin panel.
+
+The **Resolve Task** button only works for the staff member the task is assigned to, and only on their current task. If the announcement is for an older task, resolve your current one with `/task resolve` or on the admin panel instead.
 
 Only the staff member the task is assigned to can resolve it. If you are still on shift, you are given a new task straight away, which won't be the same task you just resolved.
 
