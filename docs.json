@@ -52,7 +52,8 @@
           "pages/dashboard/forms",
           "pages/dashboard/import-data",
           "pages/dashboard/departments",
-          "pages/dashboard/private-servers"
+          "pages/dashboard/private-servers",
+          "pages/dashboard/emergency-hamburg-api"
         ]
       }
     ]

@@ -1,0 +1,121 @@
+---
+title: "Emergency Hamburg API"
+sidebarTitle: "Emergency Hamburg API"
+description: "How Elbify gets live server information from Emergency Hamburg, what each status and error message means, and how to fix it."
+---
+
+Elbify shows live player counts and server details for the private servers you link on the [Private Servers](/pages/dashboard/private-servers) card. This information comes from the public Emergency Hamburg server list. This page explains how Elbify reads it, and what to do when a message says something is wrong.
+
+## How Elbify Reads the Server List
+
+**One list for every server** <br />Elbify downloads the Emergency Hamburg server list once a minute and shares it between every Discord server that uses Elbify. Your server never calls the Emergency Hamburg API itself, so using Elbify can't get you rate limited.
+
+**Up to a minute behind** <br />Because the list is read once a minute, a server that just came online, or a player count that just changed, can take up to a minute to show in Elbify.
+
+**Only listed servers** <br />Emergency Hamburg only lists servers that are online, have players in them and are public. A server that isn't in the list shows as **Not listed**, even if it's linked correctly.
+
+**When Emergency Hamburg can't be reached** <br />If a check fails, Elbify keeps the last list it received and tries again. It waits longer between tries the more checks fail, up to 15 minutes, and pauses until Emergency Hamburg says it's ready if it's asked to slow down.
+
+<Note>
+  **Player counts are never guessed**
+
+  Session announcements are only updated, and automatic low player count announcements are only posted, from a list Elbify received in the last few minutes. If the information is older than that, Elbify shows it as delayed or unavailable instead.
+</Note>
+
+---
+
+## Checking the API Status
+
+Anyone can use `/apistatus` to see whether Emergency Hamburg is responding and whether Elbify is up to date. You can check it once every 5 minutes.
+
+**Emergency Hamburg API** <br />**Status OK** when the last check worked, or **Not responding** when it failed. The code Emergency Hamburg answered with is shown next to it.
+
+**Elbify updates** <br />**Updating every minute** when everything is working. **Paused until** a time when Emergency Hamburg asked Elbify to slow down, or after several failed checks. **Not updating** when the checks have stopped.
+
+**Last check** <br />When Elbify last asked Emergency Hamburg for the server list.
+
+**Last successful update** <br />When Elbify last received the server list. Player counts are as old as this.
+
+**Servers listed** <br />How many servers were in the last list Elbify received.
+
+If Elbify didn't get **Status OK** from its last check, `/apistatus` says so. Player counts may be delayed until the next successful check. If it keeps happening for more than a few minutes, please report it in our [Discord community](https://discord.gg/tTyTTW3Dta).
+
+---
+
+## Status Messages
+
+### Not Listed
+
+**Where you see it** <br />The **Private Servers** card on the dashboard, `/session status`, and the **Server Details** button on a session announcement, which says the server "isn't listed right now".
+
+**What it means** <br />Elbify reached Emergency Hamburg, but your server wasn't in the server list.
+
+**How to fix it** <br />Check each of these in Emergency Hamburg:
+
+- **The server is online.** Offline servers aren't listed.
+- **The server has players in it.** Empty servers aren't listed.
+- **The server isn't private or locked.** Private and locked servers are hidden from the server list, so Elbify can't see them. Make the server public to show its player count.
+- **The server just started.** Wait a minute for the server list to refresh, then check again.
+
+If the server is online, public and has players, but still isn't listed after a few minutes, check that the linked ID is right. Use **Copy server ID** on the **Private Servers** card and compare it with the ID the game gives you. See [Linking a Server](/pages/dashboard/private-servers#linking-a-server).
+
+### Not Available
+
+**Where you see it** <br />**Current Players** on a session announcement, in **Server Details**, and in `/session status`.
+
+**What it means** <br />Elbify doesn't have a current player count for the server. Either the server isn't listed (see above), or Elbify hasn't received a recent server list.
+
+**How to fix it** <br />If the server isn't listed, follow the steps under **Not Listed**. Otherwise, the count comes back on its own once Elbify gets a new list. Run `/apistatus` to check.
+
+### Live Data Is Delayed
+
+**Where you see it** <br />`/session status` and **Server Details** say "Live data is delayed. Last updated" a time. The dashboard says "Live server info is delayed".
+
+**What it means** <br />Elbify couldn't get a new server list for a few minutes, so it's showing the last information it received.
+
+**How to fix it** <br />Nothing to do on your side. The information updates on its own once Emergency Hamburg responds again. Run `/apistatus` to see when the last successful update was.
+
+### Unavailable
+
+**Where you see it** <br />The dashboard and Admin Panel say "Live server info is unavailable right now". **Server Details** says "Server details are unavailable right now. Please try again in a minute".
+
+**What it means** <br />Elbify can't reach Emergency Hamburg and has no recent information to show.
+
+**How to fix it** <br />Wait a minute and try again. You can still add, edit and remove linked servers while this is shown. If it lasts longer than a few minutes, run `/apistatus` and report it in our [Discord community](https://discord.gg/tTyTTW3Dta).
+
+### No Longer Linked
+
+**Where you see it** <br />**Server Details** says "This private server is no longer linked to this server".
+
+**What it means** <br />The announcement is for a private server that has since been removed from the **Private Servers** card.
+
+**How to fix it** <br />Link the server again on the **Overview** page of the dashboard, or start a new session for a server that is linked.
+
+### No Private Servers Linked
+
+**Where you see it** <br />`/session status` says "No private servers are linked yet".
+
+**What it means** <br />Your server hasn't linked any Emergency Hamburg private servers.
+
+**How to fix it** <br />Link one on the **Private Servers** card on the **Overview** page of the dashboard. See [Private Servers](/pages/dashboard/private-servers).
+
+### Couldn't Check the API Status
+
+**Where you see it** <br />`/apistatus` says "Elbify couldn't check the API status right now".
+
+**What it means** <br />The Elbify bot couldn't reach the Elbify website, which is where the server list is kept. This is a problem on Elbify's side, not Emergency Hamburg's.
+
+**How to fix it** <br />Try again in a few minutes. If it keeps happening, report it in our [Discord community](https://discord.gg/tTyTTW3Dta).
+
+---
+
+## Quick Reference
+
+| Message | Cause | What to do |
+| --- | --- | --- |
+| **Not listed** | The server is offline, empty, private or locked, or just started | Make sure it's online, public and has players, then wait a minute |
+| **Not available** | No current player count for the server | Check it's listed, or wait for the next update |
+| **Live data is delayed** | No new server list for a few minutes | Wait; it updates on its own |
+| **Unavailable** | Elbify can't reach Emergency Hamburg | Wait a minute, then check `/apistatus` |
+| **No longer linked** | The server was removed from the dashboard | Link it again |
+| **Couldn't check the API status** | The bot can't reach the Elbify website | Try again later, then report it |
