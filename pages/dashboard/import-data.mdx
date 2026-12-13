@@ -1,6 +1,6 @@
 ---
 title: "Import Data"
-description: "This page covers the Import Data page of the dashboard - bring your moderation history over from Trident."
+description: "This page covers the Import Data page of the dashboard - bring your moderation history and shifts over from Trident."
 ---
 
 <Info>
@@ -9,20 +9,26 @@ description: "This page covers the Import Data page of the dashboard - bring you
 
 ## How Imports Work
 
-If your server used Trident before, Elbify can read the moderation logs Trident posted in a channel and add them to your moderation history. Imported moderations show up on the admin panel and in `/moderations` like any other.
+If your server used Trident before, Elbify can read the logs Trident posted in a channel and bring them into Elbify:
+
+- **Moderation logs** become moderations. They show up on the Admin Panel and in `/moderations` like any other.
+- **Shifts** become shift records. They count towards your shift stats and leaderboards like shifts started in Elbify.
 
 Imports run in the background. You can close the page while an import runs, and you'll get a notification when it finishes.
 
 ![The Import Data page with one import in progress and one complete](/images/importdata.png)
 
+---
+
 ## Starting an Import
 
 1. Select **Import data**.
-2. Choose **Trident** and **Moderation logs**.
-3. Pick the channel Trident posted its moderation logs in.
+2. Choose **Trident**.
+3. Under **What to import**, choose **Moderation logs**, **Shifts**, or both.
+4. Pick the channel Trident posted those logs in.
 4. Select **Start import** and confirm.
 
-![The Import data window with Trident, Moderation logs and a channel selected](/images/importmodal.png)
+![The Import data window with Trident and a channel selected](/images/importmodal.png)
 
 <Warning>
   **Important**
@@ -30,7 +36,32 @@ Imports run in the background. You can close the page while an import runs, and 
   Elbify needs the **View Channel** and **Read Message History** permissions in the channel you pick. Missing permissions are the most common reason an import fails.
 </Warning>
 
-Importing shifts from Trident isn't available yet.
+If Trident posted its moderation logs and shift logs in different channels, run one import for each channel.
+
+---
+
+## Importing Shifts
+
+Elbify follows each shift through Trident's logs by its **Shift ID**, from **Shift Started** through any breaks to **Shift Ended**.
+
+**Finished shifts** <br />Every **Shift Ended** log becomes a finished shift, with its staff member, start and end time, total time and shift type.
+
+**Running shifts** <br />A shift that was started but never ended in Trident carries on in Elbify as an active shift, with its real start time. Staff can take a break, resume or end it as normal with `/shift` or on the Admin Panel.
+
+**Shifts on break** <br />A shift that was on break in Trident carries on in Elbify on break, with its breaks kept.
+
+<Note>
+  **When a running shift isn't carried on**
+
+  - It started more than 24 hours before the import. Shifts left open that long are usually ones that were never ended, so they're skipped to keep your stats accurate.
+  - The staff member is already on shift in Elbify.
+  - The staff member has more than one open shift in Trident. Only the newest one is carried on.
+  - The import stopped at its message limit, because the end of the shift may be in the part it didn't read.
+
+  On-shift and on-break roles aren't given to imported shifts. They're given the next time the staff member starts a shift in Elbify.
+</Note>
+
+---
 
 ## Tracking an Import
 
@@ -43,31 +74,43 @@ Each import shows who started it, when, which channel it reads, and its status.
 | Complete | Finished. |
 | Failed | Stopped because of a problem, such as missing permissions. The reason is shown on the import. |
 | Cancelled | Stopped by an admin. Everything it imported was removed. |
-| Data deleted | An admin deleted the moderations it imported. |
+| Data deleted | An admin deleted the moderations and shifts it imported. |
 
 **Moderations imported** <br />Trident moderation logs added to your history.
+
+**Shifts imported** <br />Trident shifts added to your shift records.
 
 **Messages scanned** <br />Every message read from the channel so far.
 
 **Already imported** <br />Logs skipped because an earlier import already brought them in. You can import the same channel again without creating duplicates.
 
-**Other messages** <br />Messages in the channel that aren't Trident moderation logs.
+**Other messages** <br />Messages in the channel that aren't Trident logs Elbify can import.
 
-## Moderation Types
+---
 
-Elbify matches each Trident punishment to your [moderation types](/pages/plugins/moderation), ignoring capitals, spaces and punctuation, so "warning" becomes your "Warning".
+## Matching Types
 
-If some punishments don't match any of your types, the import shows **Review types**. For each one, either map it to one of your existing types or add it as a new type. Mapping updates every moderation from that import at once.
+Elbify matches each Trident punishment to your [moderation types](/pages/plugins/moderation), and each Trident shift type to your [shift types](/pages/plugins/shifts), ignoring capitals, spaces and punctuation. For example, "warning" becomes your "Warning", and "Ingame Moderation" becomes your "Ingame Moderation" shift type.
+
+If some don't match any of your types, the import shows **Review types**. The window has a section for **Moderation types** and one for **Shift types**. For each one, either map it to one of your existing types or add it as a new type. Mapping updates every moderation or shift from that import at once.
 
 ![The Review imported types window with two unmatched Trident punishments](/images/importtypes.png)
+
+<Info>
+  Adding a new type counts towards your server's limit of moderation types or shift types. Once you reach the limit, imported types can only be mapped to existing ones.
+</Info>
+
+---
 
 ## Cancelling and Deleting
 
 Use the menu on an import to manage it.
 
-**Cancel import** <br />Stops an import that's still running and removes everything it already brought in.
+**Cancel import** <br />Stops an import that's still running and removes everything it already brought in, including its shifts.
 
-**Delete imported data** <br />Removes the moderations a finished import brought in. Your other moderations aren't affected.
+**Delete imported data** <br />Removes the moderations and shifts a finished import brought in. Your other moderations and shifts aren't affected.
+
+---
 
 ## Limits
 

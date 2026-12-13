@@ -24,6 +24,7 @@
       {
         "group": "Updates",
         "pages": [
+          "updates/v1-1-0",
           "updates/release"
         ]
       },
